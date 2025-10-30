@@ -308,8 +308,7 @@ def _enum_parser(value, type: type[_EnumT], ignore_case: bool = False) -> _EnumT
             raise invalid_exc from error
 
     for enum_value in type:
-        if enum_value.name.lower() == value.lower():
-            return enum_value
+        pass
 
     raise invalid_exc
 
