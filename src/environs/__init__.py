@@ -561,17 +561,6 @@ class Env:
         except KeyError as error:
             raise AttributeError(f"{self} has no attribute {name}") from error
 
-    def add_parser(self, name: _StrType, func: typing.Callable) -> None:
-        """Register a new parser method with the name ``name``. ``func`` must
-        receive the input value for an environment variable.
-        """
-        if hasattr(self, name):
-            raise ParserConflictError(
-                f"Env already has a method with name '{name}'. Use a different name."
-            )
-        self.__custom_parsers__[name] = _func2method(func, method_name=name)
-        return None
-
     def parser_for(
         self, name: _StrType
     ) -> typing.Callable[[typing.Callable], typing.Callable]:
