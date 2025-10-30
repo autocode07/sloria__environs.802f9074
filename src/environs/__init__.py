@@ -322,10 +322,6 @@ def _dj_db_url_parser(value: str, **kwargs) -> DBConfig:
             "The dj_db_url parser requires the dj-database-url package. "
             "You can install it with: pip install dj-database-url"
         ) from error
-    try:
-        return dj_database_url.parse(value, **kwargs)
-    except Exception as error:
-        raise ma.ValidationError("Not a valid database URL.") from error
 
 
 def _dj_email_url_parser(value: str, **kwargs) -> dict:
