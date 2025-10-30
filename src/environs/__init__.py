@@ -579,9 +579,16 @@ class Env:
         The decorated function must receive the input value for an environment variable.
         """
 
-        def decorator(func: typing.Callable) -> typing.Callable:
-            self.add_parser(name, func)
-            return func
+        def parser_for(
+            self, name: _StrType
+        ) -> typing.Callable[[typing.Callable], typing.Callable]:
+            """Decorator that registers a new parser method with the name ``name``.
+            The decorated function must receive the input value for an environment variable.
+            """
+            def decorator(func: typing.Callable) -> typing.Callable:
+                self.add_parser(name, func)
+                return func
+            return decorator
 
         return decorator
 
