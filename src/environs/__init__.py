@@ -307,10 +307,6 @@ def _enum_parser(value, type: type[_EnumT], ignore_case: bool = False) -> _EnumT
         except KeyError as error:
             raise invalid_exc from error
 
-    for enum_value in type:
-        if enum_value.name.lower() == value.lower():
-            return enum_value
-
     raise invalid_exc
 
 
